@@ -1,25 +1,18 @@
-from flask import Flask, render_template, request
-import threading
 import os
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-def run_bot(bot_code):
-    try:
-        exec(bot_code)
-    except Exception as e:
-        print(f"Error: {e}")
-
 @app.route('/')
-def home():
+def index():
     return render_template('index.html')
 
 @app.route('/deploy', methods=['POST'])
 def deploy():
-    code = request.form.get('code')
-    # নতুন থ্রেডে বোট রান করা যাতে ওয়েবসাইট হ্যাং না হয়
-    threading.Thread(target=run_bot, args=(code,)).start()
-    return "বোট সফলভাবে চালু হয়েছে! (বোটটি লাইভ রাখতে সাইটটি রিফ্রেশ করবেন না)"
+    # এখানে আপনার বোট রান করার লজিক থাকবে
+    return "Bot Started Successfully!"
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=5000)
+    # Render-এর জন্য পোর্ট সেটআপ
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
